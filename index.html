@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROHZ | Handmade Gifts</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+  --pink:#f6e5e5;
+  --cream:#fff9f5;
+  --red:#c94759;
+  --darkred:#943b49;
+  --ink:#33252a;
+  --soft:#ead3d5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.topbar{
+  background:#9e3f50;
+  color:#fff;
+  text-align:center;
+  padding:10px;
+  font-size:12px;
+  letter-spacing:1px;
+}
+header{
+  background:#fffaf7;
+  padding:15px 5%;
+  border-bottom:1px solid #f0dddd;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:23px;
+  color:var(--red);
+}
+.logo{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#fff3f3;
+  border:1px solid #ead1d1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.logo svg{width:100%;height:100%}
+.navlinks{
+  display:flex;
+  gap:27px;
+  align-items:center;
+  font-size:14px;
+}
+.navlinks a:hover{color:var(--red)}
+.menuBtn{
+  display:none;
+  border:0;
+  background:none;
+  font-size:26px;
+  color:var(--red);
+}
+.hero{
+  padding:65px 7% 70px;
+  background:
+  radial-gradient(circle at 85% 10%,#f6dada 0,transparent 32%),
+  linear-gradient(130deg,#fff8f4,#fbe9e9);
+  overflow:hidden;
+}
+.hero-inner{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:45px;
+}
+.tag{
+  color:var(--red);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:700;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,7vw,75px);
+  line-height:1.12;
+  margin:20px 0;
+  font-weight:600;
+}
+.hero h1 span{color:var(--red)}
+.hero p{
+  color:#715d62;
+  font-size:16px;
+  line-height:1.8;
+  max-width:490px;
+}
+.btn{
+  display:inline-block;
+  padding:14px 23px;
+  border-radius:5px;
+  background:var(--red);
+  color:white;
+  border:1px solid var(--red);
+  font-weight:600;
+  margin-top:24px;
+  transition:.2s;
+}
+.btn:hover{background:var(--darkred)}
+.btn2{
+  background:transparent;
+  color:var(--red);
+  margin-left:10px;
+}
+.btn2:hover{background:#f5e2e2;color:var(--red)}
+.hero-art{
+  min-height:340px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.logo-big{
+  width:min(340px,90%);
+  aspect-ratio:1;
+  background:#fff4f4;
+  border:2px solid #e6bfc7;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 20px 50px #a44c5015;
+  padding:25px;
+}
+.logo-big svg{width:100%;height:100%}
+.section{
+  padding:70px 6%;
+}
+.section-head{
+  text-align:center;
+  margin-bottom:40px;
+}
+.section-head h2{
+  font-family:'Playfair Display',serif;
+  font-size:38px;
+  margin:12px 0;
+}
+.section-head p{
+  color:#806d72;
+  font-size:15px;
+}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  max-width:1100px;
+  margin:auto;
+}
+.cat{
+  background:white;
+  border:1px solid #efdede;
+  border-radius:12px;
+  padding:30px 22px;
+  text-align:center;
+  transition:.25s;
+}
+.cat:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px #973b4910;
+}
+.cat-icon{
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  background:#fbe8e8;
+  display:grid;
+  place-items:center;
+  font-size:32px;
+  margin:0 auto 18px;
+}
+.cat h3{
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  margin-bottom:10px;
+}
+.cat p{
+  color:#79666b;
+  font-size:14px;
+  line-height:1.7;
+}
+.cat a{
+  color:var(--red);
+  font-size:13px;
+  font-weight:700;
+  display:inline-block;
+  margin-top:17px;
+}
+.about{
+  background:#f7e8e8;
+}
+.about-inner{
+  max-width:1050px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+.about-card{
+  background:#fff8f5;
+  border:1px solid #e9d2d2;
+  border-radius:15px;
+  padding:40px;
+}
+.about-card h2{
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  margin:15px 0;
+}
+.about-card p{
+  line-height:1.9;
+  color:#735e64;
+}
+.about-points{
+  display:grid;
+  gap:16px;
+}
+.point{
+  padding:20px;
+  background:#fff9f6;
+  border:1px solid #efdada;
+  border-radius:10px;
+}
+.point h3{margin-bottom:6px}
+.point p{font-size:14px;color:#78666a;line-height:1.7}
+.order{
+  background:#fffaf7;
+}
+.order-box{
+  max-width:800px;
+  margin:auto;
+  padding:40px;
+  border:1px solid #ecd7d7;
+  background:#fff;
+  border-radius:14px;
+}
+.order-box h2{
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  text-align:center;
+  margin-bottom:15px;
+}
+.order-box>p{
+  text-align:center;
+  color:#816d72;
+  line-height:1.8;
+  margin-bottom:25px;
+}
+form{display:grid;gap:15px}
+input,select,textarea{
+  width:100%;
+  padding:14px;
+  background:#fffaf7;
+  border:1px solid #ead5d5;
+  border-radius:6px;
+  outline:none;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:15px;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--red);
+}
+textarea{resize:vertical;min-height:110px}
+form button{
+  border:0;
+  padding:15px;
+  border-radius:6px;
+  background:var(--red);
+  color:white;
+  font-weight:700;
+  font-size:16px;
+}
+form button:hover{background:var(--darkred)}
+.contact{
+  padding:60px 6%;
+  background:#f4e3e3;
+  text-align:center;
+}
+.contact h2{
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  margin:12px 0;
+}
+.contact p{
+  color:#78666b;
+  line-height:1.8;
+}
+footer{
+  background:#763746;
+  color:white;
+  padding:35px 6%;
+}
+.footer-inner{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+}
+.footer-brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.footer-brand .logo{background:white}
+footer p{font-size:13px;color:#f4d9dd;margin-top:8px}
+.footer-links{display:flex;gap:20px;font-size:14px}
+.footer-links a:hover{color:#ffd4dc}
+.wa-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#279b62;
+  color:white;
+  padding:14px 19px;
+  border-radius:50px;
+  box-shadow:0 8px 25px #0002;
+  z-index:50;
+  font-weight:700;
+  font-size:14px;
+}
+@media(max-width:760px){
+  header{padding:12px 4%}
+  .navlinks{
+    display:none;
+    position:absolute;
+    left:0;
+    right:0;
+    top:100%;
+    padding:20px;
+    background:#fffaf7;
+    border-bottom:1px solid #eedddd;
+    flex-direction:column;
+    gap:20px;
+  }
+  .navlinks.open{display:flex}
+  .menuBtn{display:block}
+  .hero{padding:45px 6%}
+  .hero-inner{grid-template-columns:1fr;gap:20px}
+  .hero-art{min-height:260px}
+  .hero h1{font-size:48px}
+  .btn2{margin-left:0}
+  .categories{grid-template-columns:1fr}
+  .section{padding:55px 5%}
+  .about-inner{grid-template-columns:1fr}
+  .about-card{padding:27px}
+  .about-card h2{font-size:30px}
+  .order-box{padding:25px}
+  .order-box h2{font-size:29px}
+  .footer-inner{flex-direction:column;text-align:center}
+  .footer-brand{justify-content:center}
+  .footer-links{justify-content:center;flex-wrap:wrap}
+  .contact h2{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+HANDMADE WITH LOVE · MADE TO MAKE SOMEONE SMILE
+</div>
+
+<header>
+<div class="nav">
+<a href="#home" class="brand">
+<div class="logo">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="200" fill="#fff3f3"/>
+<path d="M125 30 Q145 15 165 10 M135 38 Q150 55 155 70 M145 25 Q155 28 165 10 M133 55 Q145 66 148 84 M120 65 Q137 77 138 91 M150 48 Q165 55 170 45" fill="none" stroke="#c98791" stroke-width="3"/>
+<path d="M45 28 L45 140 Q45 160 65 160 L65 103 L96 103 Q125 103 130 70 Q130 29 94 28 Z M65 49 L92 49 Q108 49 108 68 Q108 82 92 82 L65 82 Z" fill="#cf4355"/>
+<text x="100" y="183" text-anchor="middle" font-family="Georgia" font-size="29" letter-spacing="8" fill="#b94757">ROHZ</text>
+</svg>
+</div>
+ROHZ
+</a>
+<nav class="navlinks" id="navlinks">
+<a href="#home">Home</a>
+<a href="#collections">Collections</a>
+<a href="#about">Our Story</a>
+<a href="#order">Custom Order</a>
+<a href="#contact">Contact</a>
+</nav>
+<button class="menuBtn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-inner">
+<div>
+<div class="tag">Gifts made with love</div>
+<h1>A little gift.<br>A big <span>feeling.</span></h1>
+<p>
+Handmade bouquets, thoughtful hampers and personalized gifts made to turn ordinary moments into memories worth keeping.
+</p>
+<a class="btn" href="#collections">Explore our gifts</a>
+<a class="btn btn2" href="#order">Make it personal</a>
+</div>
+<div class="hero-art">
+<div class="logo-big">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="200" rx="100" fill="#fff3f3"/>
+<path d="M120 35 Q145 12 160 12 M130 45 Q146 58 150 73 M138 28 Q152 33 160 12 M133 58 Q143 67 145 80 M120 66 Q135 78 138 91 M149 47 Q160 55 168 42 M123 50 Q112 38 108 26" fill="none" stroke="#d2939b" stroke-width="3"/>
+<path d="M40 26 L40 139 Q40 161 62 161 L62 103 L96 103 Q127 103 131 68 Q131 26 94 26 Z M62 48 L92 48 Q109 48 109 68 Q109 82 92 82 L62 82 Z" fill="#cf4355"/>
+<text x="100" y="183" text-anchor="middle" font-family="Georgia" font-size="29" letter-spacing="8" fill="#b94757">ROHZ</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="collections">
+<div class="section-head">
+<div class="tag">Thoughtfully made</div>
+<h2>Find the perfect surprise</h2>
+<p>Something beautiful for every little occasion.</p>
+</div>
+
+<div class="categories">
+<div class="cat">
+<div class="cat-icon">💐</div>
+<h3>Handmade Bouquets</h3>
+<p>Beautifully wrapped bouquets made to express the feelings words sometimes can't.</p>
+<a href="#order">Create a bouquet →</a>
+</div>
+
+<div class="cat">
+<div class="cat-icon">🎁</div>
+<h3>Gift Hampers</h3>
+<p>Thoughtful little collections, carefully put together for your favourite people.</p>
+<a href="#order">Make a hamper →</a>
+</div>
+
+<div class="cat">
+<div class="cat-icon">💌</div>
+<h3>Personalized Gifts</h3>
+<p>Custom surprises with your own colours, ideas, details and special touches.</p>
+<a href="#order">Personalize yours →</a>
+</div>
+
+<div class="cat">
+<div class="cat-icon">🌹</div>
+<h3>Rose Bouquets</h3>
+<p>Romantic, sweet and timeless gifting for anniversaries, celebrations and surprises.</p>
+<a href="#order">Order roses →</a>
+</div>
+
+<div class="cat">
+<div class="cat-icon">🧸</div>
+<h3>Special Surprises</h3>
+<p>Make birthdays, celebrations and special moments a little more memorable.</p>
+<a href="#order">Plan a surprise →</a>
+</div>
+
+<div class="cat">
+<div class="cat-icon">✨</div>
+<h3>Made For You</h3>
+<p>Have something in mind? Let's turn your idea into a gift made just for them.</p>
+<a href="#order">Share your idea →</a>
+</div>
+</div>
+</section>
+
+<section class="section about" id="about">
+<div class="about-inner">
+<div class="about-card">
+<div class="tag">The ROHZ touch</div>
+<h2>Not just a gift, a memory.</h2>
+<p>
+At ROHZ, every bouquet, hamper and personalized gift is created with care. We believe that the little details, thoughtful wrapping and a personal touch are what make a gift unforgettable.
+</p>
+<p style="margin-top:15px">
+Whether it's a birthday, anniversary, celebration or a spontaneous surprise, we're here to help you make someone feel special.
+</p>
+<a href="#order" class="btn">Let's create something</a>
+</div>
+
+<div class="about-points">
+<div class="point">
+<h3>♡ Made with love</h3>
+<p>Every creation is thoughtfully prepared and lovingly put together.</p>
+</div>
+<div class="point">
+<h3>✿ Made personal</h3>
+<p>Your preferences, your ideas, your colours. Gifts that feel like yours.</p>
+</div>
+<div class="point">
+<h3>🎀 Beautifully wrapped</h3>
+<p>We believe presentation is part of the surprise.</p>
+</div>
+<div class="point">
+<h3>📦 Pan India delivery</h3>
+<p>Sending love and surprises across India.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section order" id="order">
+<div class="order-box">
+<div class="tag" style="text-align:center">Your gift, your way</div>
+<h2>Let's make it special</h2>
+<p>
+Tell us what you're looking for. We'll connect with you on WhatsApp to discuss your gift, budget and delivery details.
+</p>
+
+<form id="giftForm">
+<input id="name" type="text" placeholder="Your name" required>
+<input id="city" type="text" placeholder="Delivery city" required>
+<select id="gift" required>
+<option value="">Choose your gift</option>
+<option>Handmade Bouquet</option>
+<option>Rose Bouquet</option>
+<option>Gift Hamper</option>
+<option>Personalized Gift</option>
+<option>Special Surprise</option>
+<option>Custom Request</option>
+</select>
+<input id="budget" type="text" placeholder="Your budget (₹)" required>
+<textarea id="details" placeholder="Tell us your colours, occasion, ideas or any special details..."></textarea>
+<button type="submit">Send enquiry on WhatsApp ↗</button>
+</form>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="tag">We'd love to hear from you</div>
+<h2>Let's talk gifts!</h2>
+<p>Have an idea, question or a special request?</p>
+<p>Drop us a message and we'll help you make it happen.</p>
+<a class="btn" href="https://wa.me/917828768207" target="_blank">Chat with ROHZ on WhatsApp</a>
+</section>
+
+<footer>
+<div class="footer-inner">
+<div>
+<div class="footer-brand">
+<div class="logo">
+<svg viewBox="0 0 200 200">
+<rect width="200" height="200" fill="#fff3f3"/>
+<path d="M125 30 Q145 15 165 10 M135 38 Q150 55 155 70 M145 25 Q155 28 165 10 M133 55 Q145 66 148 84 M120 65 Q137 77 138 91 M150 48 Q165 55 170 45" fill="none" stroke="#c98791" stroke-width="3"/>
+<path d="M45 28 L45 140 Q45 160 65 160 L65 103 L96 103 Q125 103 130 70 Q130 29 94 28 Z M65 49 L92 49 Q108 49 108 68 Q108 82 92 82 L65 82 Z" fill="#cf4355"/>
+<text x="100" y="183" text-anchor="middle" font-family="Georgia" font-size="29" letter-spacing="8" fill="#b94757">ROHZ</text>
+</svg>
+</div>
+<div>
+<strong style="font-family:'Playfair Display',serif;font-size:23px">ROHZ</strong>
+<p>Handmade with love.</p>
+</div>
+</div>
+</div>
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#collections">Collections</a>
+<a href="#about">About</a>
+<a href="#order">Order</a>
+</div>
+</div>
+<p style="text-align:center;margin-top:25px">© 2026 ROHZ · Handmade gifts & heartfelt moments</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/917828768207" target="_blank">WhatsApp ↗</a>
+
+<script>
+function toggleMenu(){
+  document.getElementById('navlinks').classList.toggle('open');
+}
+document.querySelectorAll('.navlinks a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    document.getElementById('navlinks').classList.remove('open');
+  });
+});
+
+document.getElementById('giftForm').addEventListener('submit',function(e){
+  e.preventDefault();
+
+  const name=document.getElementById('name').value.trim();
+  const city=document.getElementById('city').value.trim();
+  const gift=document.getElementById('gift').value;
+  const budget=document.getElementById('budget').value.trim();
+  const details=document.getElementById('details').value.trim();
+
+  const message=
+`Hello ROHZ! 💗
+
+I'd like to enquire about a gift.
+
+Name: ${name}
+City: ${city}
+Gift: ${gift}
+Budget: ${budget}
+
+Details: ${details || "No additional details"}
+
+Please share the details with me. Thank you!`;
+
+  window.open("https://wa.me/917828768207?text="+encodeURIComponent(message),"_blank");
+});
+</script>
+</body>
+</html>
